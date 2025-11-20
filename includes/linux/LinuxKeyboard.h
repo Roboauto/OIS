@@ -76,8 +76,10 @@ namespace OIS
 			XPeekEvent(display, &e);
 			if(e.type == KeyPress && e.xkey.keycode == event.xkey.keycode && (e.xkey.time - event.xkey.time) < 2)
 			{
-				XNextEvent(display, &e);
-				XFilterEvent(&event, None);
+				// BUG: this filters the keypresses
+				
+				// XNextEvent(display, &e);
+				// XFilterEvent(&event, None);
 				return true;
 			}
 
